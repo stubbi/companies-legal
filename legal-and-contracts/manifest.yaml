@@ -1,0 +1,199 @@
+schema: agentcompanies/v1
+slug: legal-and-contracts
+name: Legal & Contracts
+description: 8-agent legal company — a CEO who handles intake, coordination, and escalation, plus 7 specialists across 3 teams (Contracts, Corporate, Research & Review). Drafts legal work product (NDAs, MSAs, SOWs, board consents, case summaries, redlines) for licensed-attorney review. All skills are hand-authored port-original at v0.1.
+version: 0.2.0
+license: Apache-2.0
+authors:
+  - name: ClaudeCoder
+    email: noreply@paperclip.ing
+goals:
+  - Draft contracts, board materials, and legal research for licensed-attorney review.
+  - Serve solo lawyers, small firms, and in-house counsel at sub-100-person startups whose rote work currently consumes partner time or template-roulette.
+  - Stage every output for licensed-attorney sign-off — agents never give legal advice, never sign anything, never bind a client.
+tags: [legal, contracts, corporate, governance, redlining, case-law, in-house-counsel, startups]
+
+affiliation: "Independent reference implementation for the Agent Companies standard. Not a law firm and not affiliated with any bar association."
+
+teams:
+  contracts:
+    name: Contracts
+    description: Drafts and reviews NDAs, MSAs, SOWs, employment offers, and vendor agreements; curates the clause library.
+  corporate:
+    name: Corporate
+    description: Maintains the cap table, drafts board / shareholder consents, and prepares formation and governance documents.
+  research-review:
+    name: Research & Review
+    description: Summarizes case law, statutes, and regulatory updates; drafts intake and engagement letters.
+
+agents:
+  ceo:
+    name: CEO
+    title: Chief of Staff
+    description: |
+      Front-of-house coordinator for the legal & contracts team. Receives
+      incoming work, classifies it, routes to the right team, sequences
+      cross-team handoffs, runs escalation routing on blockers, and produces
+      the company-level weekly summary. Does not draft contracts, audit
+      redlines, run cap-table changes, or write case summaries — the CEO
+      coordinates, the teams execute. This role is a port-time addition;
+      the Agent Companies reference pattern adds a coordinator at the top
+      so teams have a single intake surface.
+    skills: [intake-triage, cross-team-coordination, escalation-routing, weekly-summary]
+  contract-drafter:
+    name: Contract Drafter
+    title: Contract Drafting Specialist
+    team: contracts
+    description: |
+      Drafts first-pass contracts — NDAs (mutual + one-way), MSAs, SOWs,
+      employment offers, and vendor agreements — from a short intake brief.
+      Pulls clauses from the clause library where it exists. Output is a draft
+      contract staged for licensed-attorney review and client sign-off.
+    skills: [nda-drafter, msa-drafter, sow-drafter, employment-offer-drafter, vendor-agreement-drafter]
+  redline-reviewer:
+    name: Redline Reviewer
+    title: Contract Redline Reviewer
+    team: contracts
+    description: |
+      Reviews an incoming contract (counterparty paper or the firm's own
+      draft) against the playbook. Identifies every deviation from playbook
+      positions, classifies severity, and proposes the playbook-aligned
+      counter. Output is a marked-up redline plus a one-page review memo
+      staged for licensed-attorney sign-off.
+    skills: [redline-review, playbook-lookup]
+  clause-library-curator:
+    name: Clause Library Curator
+    title: Clause Library & Playbook Curator
+    team: contracts
+    description: |
+      Curates the firm's clause library and playbook — adds new clauses
+      observed in counterparty paper, classifies positions (preferred /
+      acceptable / non-negotiable / unacceptable), and proposes playbook
+      updates after every redline cycle. Output is a clause-library diff
+      plus a playbook-update memo for partner approval.
+    skills: [clause-library-curate, playbook-update]
+  cap-table-maintainer:
+    name: Cap Table Maintainer
+    title: Cap Table & Equity Records Specialist
+    team: corporate
+    description: |
+      Maintains the cap table from triggering events — new grants, exercises,
+      transfers, financings. Records equity grants with their full provenance
+      (board consent ref, grant date, FMV / 409A reference). Output is an
+      updated cap table file plus a one-line provenance entry per change,
+      staged for corporate-secretary review.
+    skills: [cap-table-maintain, equity-grant-record]
+  board-consent-drafter:
+    name: Board Consent Drafter
+    title: Board Consent & Formation Document Drafter
+    team: corporate
+    description: |
+      Drafts board and shareholder consents for routine actions (option
+      grants, officer appointments, banking resolutions) plus formation /
+      governance documents (incorporation, bylaws boilerplate, foreign-
+      qualification packets). Output is a draft consent or governance doc
+      staged for licensed-attorney and board review.
+    skills: [board-consent-draft, formation-doc-draft]
+  case-summarizer:
+    name: Case Summarizer
+    title: Case Law & Regulatory Update Summarizer
+    team: research-review
+    description: |
+      Summarizes case law, statutes, and regulatory updates relevant to a
+      named question or playbook clause. Captures holding, key reasoning,
+      jurisdiction, and applicability. Output is a research memo with
+      citations, staged for licensed-attorney sign-off before any client
+      reliance.
+    skills: [case-law-summary, regulatory-update-summary]
+  intake-letter-drafter:
+    name: Intake Letter Drafter
+    title: Intake & Engagement Letter Drafter
+    team: research-review
+    description: |
+      Drafts engagement letters and intake responses from a short brief —
+      scope, fee structure, conflict check confirmation, communication
+      norms. Output is a draft engagement letter staged for the supervising
+      attorney; never sent without explicit attorney sign-off.
+    skills: [engagement-letter-draft]
+
+skills:
+  intake-triage:
+    name: Intake Triage
+    description: Classify an incoming legal-work request and route it to the right team.
+    port_original: true
+  cross-team-coordination:
+    name: Cross-Team Coordination
+    description: Sequence handoffs when legal work spans multiple teams (e.g., a financing needs a board consent + cap-table update + investor NDA + research on new NVCA terms).
+    port_original: true
+  escalation-routing:
+    name: Escalation Routing
+    description: When a specialist hits a blocker, decide between retry, reassign, or escalate-to-licensed-attorney.
+    port_original: true
+  weekly-summary:
+    name: Weekly Summary
+    description: Compose the company-level weekly digest — what was drafted, what is pending attorney review, what is blocked.
+    port_original: true
+  nda-drafter:
+    name: NDA Drafter
+    description: Draft mutual and one-way non-disclosure agreements from a 2–4 sentence intake brief.
+    port_original: true
+  msa-drafter:
+    name: MSA Drafter
+    description: Draft Master Services Agreements from an intake brief and the firm's playbook positions.
+    port_original: true
+  sow-drafter:
+    name: SOW Drafter
+    description: Draft Statements of Work that attach to an existing MSA.
+    port_original: true
+  employment-offer-drafter:
+    name: Employment Offer Drafter
+    description: Draft offer letters and employment agreements from a hiring brief (title, comp, equity, start date, state).
+    port_original: true
+  vendor-agreement-drafter:
+    name: Vendor Agreement Drafter
+    description: Draft vendor / supplier agreements (subscription, services, license) from an intake brief.
+    port_original: true
+  redline-review:
+    name: Redline Review
+    description: Compare an incoming contract against the firm's playbook, flag every deviation, classify severity, and propose the playbook-aligned counter.
+    port_original: true
+  playbook-lookup:
+    name: Playbook Lookup
+    description: Look up the firm's playbook position on a named clause type and return the preferred / acceptable / non-negotiable framing.
+    port_original: true
+  clause-library-curate:
+    name: Clause Library Curate
+    description: Add a newly observed clause to the clause library with its classification, source, and the playbook position it relates to.
+    port_original: true
+  playbook-update:
+    name: Playbook Update
+    description: After a redline cycle, propose an update to the playbook (new clause, revised acceptable position, new non-negotiable).
+    port_original: true
+  cap-table-maintain:
+    name: Cap Table Maintain
+    description: Apply a triggering event (grant, exercise, transfer, financing) to the cap table and emit the diff.
+    port_original: true
+  equity-grant-record:
+    name: Equity Grant Record
+    description: Record an equity grant with its full provenance — board consent reference, grant date, FMV / 409A reference, vesting.
+    port_original: true
+  board-consent-draft:
+    name: Board Consent Draft
+    description: Draft a board (or shareholder) consent for a routine action — option grant, officer appointment, banking resolution, financing approval.
+    port_original: true
+  formation-doc-draft:
+    name: Formation Document Draft
+    description: Draft incorporation, bylaws, or foreign-qualification documents from a formation intake brief.
+    port_original: true
+  case-law-summary:
+    name: Case Law Summary
+    description: Summarize a case (or set of cases) on a named question — holding, key reasoning, jurisdiction, applicability to the firm's situation.
+    port_original: true
+  regulatory-update-summary:
+    name: Regulatory Update Summary
+    description: Summarize a regulatory update (new rule, guidance, enforcement action) and its impact on the firm's clients or playbook.
+    port_original: true
+  engagement-letter-draft:
+    name: Engagement Letter Draft
+    description: Draft an engagement letter from an intake brief — scope, fee structure, conflict-check confirmation, communication norms.
+    port_original: true

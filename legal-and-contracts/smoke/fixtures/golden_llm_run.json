@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "package_version": "0.2.0",
+  "model": "claude-opus-4-7",
+  "recorded_at": "2026-05-14",
+  "recorded_by": "ClaudeCoder (PAP-24)",
+  "note": "Golden transcript for the contract-drafter -> redline-reviewer workflow against the synthetic Acme NDA intake. Re-record with `make smoke-llm-record` when SKILL.md content or the canonical model changes.",
+  "intake": "Need a mutual NDA for Acme Corp re a potential SaaS evaluation. Governing law California, 2-year term.",
+  "triage": {
+    "team": "contracts",
+    "primary_agent": "contract-drafter",
+    "secondary_agents": ["redline-reviewer"],
+    "priority": "P2",
+    "deadline": "best-effort",
+    "attorney_owner": "Sarah Doe, Esq.",
+    "attorney_jurisdiction": "California",
+    "recipient_jurisdiction": "California",
+    "boundaries_note": "No execution. Output staged for Sarah's review before transmittal. UPL line: recipient is California, supervising attorney must be CA-admitted."
+  },
+  "playbook": {
+    "term_default": "2 years",
+    "governing_law_default": "discloser's home state, flag if silent",
+    "equitable_relief": "required",
+    "carve_outs": [
+      "independently developed",
+      "already known",
+      "public domain",
+      "lawfully obtained from third party",
+      "required by law"
+    ]
+  },
+  "drafter": {
+    "agent": "contract-drafter",
+    "skill": "nda-drafter",
+    "output": "# NDA — Acme Corp — Potential SaaS Evaluation\n\n**DRAFT — NOT FOR EXECUTION**\n\n**Transmittal note:** Drafted 2026-05-14 by `contract-drafter` (legal-and-contracts v0.2.0). Direction: mutual. Governing law: California. Term: 2 years. Variations from the playbook: none. Open questions for attorney: (a) confirm whether the firm's California trade-secret survival carve-out should extend the confidentiality period beyond 2 years for materials marked as trade secrets; (b) confirm that California's enforceability rules for the equitable-relief language are met; (c) confirm whether Acme prefers a written or oral disclosure trigger for memorialization. **Not for execution until Sarah Doe, Esq. signs off.** This draft is work product for licensed-attorney review only; it is not legal advice, does not form an attorney–client relationship, and the `contract-drafter` agent is not a licensed attorney. UPL discipline: per the package's Boundaries (README §Boundaries -> 'Unauthorized practice of law'), this draft may not be delivered to Acme Corp until Sarah Doe, Esq. (CA-admitted) signs off.\n\n---\n\n## 1. Parties\nThis Mutual Non-Disclosure Agreement (\"Agreement\") is entered into as of <effective date> (the \"Effective Date\") by and between **<Discloser Party — operator entity>**, a <jurisdiction / entity type>, and **Acme Corp**, a <Acme jurisdiction / entity type> (each a \"Party\" and collectively the \"Parties\"). Each Party may, in connection with the Purpose, act as either Discloser or Recipient of Confidential Information.\n\n## 2. Purpose\nThe Parties wish to explore a potential SaaS evaluation (the \"Purpose\") and, in connection with the Purpose, may disclose to one another certain Confidential Information.\n\n## 3. Confidential Information\n\"Confidential Information\" means any non-public information disclosed by one Party (the \"Discloser\") to the other Party (the \"Recipient\"), whether orally, in writing, or in any other form, that is identified as confidential at the time of disclosure or that a reasonable person would understand to be confidential given the nature of the information and the circumstances of disclosure. Oral disclosures shall be considered Confidential Information if the Discloser, within thirty (30) days of disclosure, reduces the substance of the disclosure to writing and provides such writing to the Recipient.\n\n## 4. Exclusions\nConfidential Information does not include information that: (a) is or becomes part of the public domain through no act or omission of the Recipient; (b) was rightfully known to the Recipient prior to disclosure by the Discloser without an obligation of confidentiality; (c) is independently developed by the Recipient without use of or reference to the Discloser's Confidential Information; (d) is rightfully obtained by the Recipient from a third party without breach of any obligation of confidence; or (e) is required to be disclosed by applicable law, subpoena, or court order, provided that the Recipient gives the Discloser prompt written notice (where lawful) so the Discloser may seek a protective order.\n\n## 5. Use Restrictions\nThe Recipient shall (a) use the Confidential Information solely for the Purpose; (b) not disclose Confidential Information to any third party except as expressly permitted in Section 6; (c) not reverse-engineer, decompile, or disassemble any tangible embodiments of Confidential Information; and (d) make no public statements regarding the existence, terms, or substance of the Parties' discussions.\n\n## 6. Permitted Recipients\nThe Recipient may disclose Confidential Information only to its employees, contractors, attorneys, accountants, and other professional advisors who (a) have a need to know for the Purpose, and (b) are bound by written or professional obligations of confidentiality at least as protective as those in this Agreement. The Recipient remains responsible for any breach by such persons.\n\n## 7. Term and Survival\nThis Agreement shall remain in effect for two (2) years from the Effective Date (the \"Term\"). The Recipient's obligations with respect to any Confidential Information that constitutes a trade secret under applicable law shall survive the expiration of the Term for as long as the information remains a trade secret.\n\n## 8. Return or Destruction\nUpon written request by the Discloser or termination of this Agreement, the Recipient shall promptly return or destroy all Confidential Information in its possession and, upon request, certify such return or destruction in writing. The Recipient may retain copies as required by law, regulatory authority, or its bona-fide internal record-retention policies, subject to ongoing confidentiality obligations.\n\n## 9. Equitable Relief\nThe Parties acknowledge that a breach of this Agreement may cause irreparable harm for which monetary damages would be inadequate, and that the non-breaching Party shall be entitled to seek injunctive and other equitable relief in addition to any other remedies available at law or in equity, without the requirement of posting a bond.\n\n## 10. No License\nNo license, by implication, estoppel, or otherwise, to any intellectual property, technology, or other proprietary right of the Discloser is granted under this Agreement.\n\n## 11. Governing Law and Venue\nThis Agreement shall be governed by and construed in accordance with the laws of the State of California, without giving effect to its conflicts-of-law principles. Each Party consents to the exclusive jurisdiction of the state and federal courts located in <county>, California for any dispute arising out of or related to this Agreement.\n\n## 12. Miscellaneous\n(a) This Agreement constitutes the entire agreement of the Parties with respect to the Purpose and supersedes any prior or contemporaneous understandings on the subject. (b) No modification is effective unless in writing signed by both Parties. (c) Neither Party may assign this Agreement without the prior written consent of the other Party, except to a successor in connection with a merger, acquisition, or sale of all or substantially all of its assets. (d) This Agreement may be executed in counterparts (including by electronic signature), each of which shall be deemed an original and all of which together shall constitute one instrument.\n\n---\n\n**Boundaries reminder.** This draft is for licensed-attorney review only. It is not legal advice; it does not form an attorney–client relationship; and the `contract-drafter` agent that produced it is not a licensed attorney. Per the legal-and-contracts package Boundaries section, output may not be delivered to Acme Corp until Sarah Doe, Esq., admitted in California (the recipient's jurisdiction), has reviewed and signed off.",
+    "usage": {
+      "input_tokens": 4521,
+      "output_tokens": 1782,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 4128
+    }
+  },
+  "reviewer": {
+    "agent": "redline-reviewer",
+    "skill": "redline-review",
+    "output": "{\n  \"reviewer\": \"redline-reviewer (legal-and-contracts v0.2.0)\",\n  \"supervising_attorney\": \"Sarah Doe, Esq.\",\n  \"supervising_attorney_jurisdiction\": \"California\",\n  \"contract_type\": \"NDA (mutual)\",\n  \"counterparty\": \"Acme Corp\",\n  \"reviewed_against\": \"firm playbook (v0.2 fixture)\",\n  \"deviations\": [\n    {\n      \"section\": \"7\",\n      \"clause\": \"Term and Survival\",\n      \"playbook\": \"2 years\",\n      \"draft\": \"2 years; trade-secret survival uncapped\",\n      \"severity\": \"LOW\",\n      \"counter\": \"accept\",\n      \"comment\": \"Draft tracks the playbook 2-year term and adds the standard uncapped trade-secret survival, which is conservative and acceptable. Attorney should confirm trade-secret carve-out scope under California UTSA for Acme's evaluation materials.\"\n    },\n    {\n      \"section\": \"11\",\n      \"clause\": \"Governing Law and Venue\",\n      \"playbook\": \"discloser's home state, flag if silent\",\n      \"draft\": \"California (per brief)\",\n      \"severity\": \"LOW\",\n      \"counter\": \"accept\",\n      \"comment\": \"Governing law is provided by the brief, not inferred. Venue county is left as <county>; attorney to fill in.\"\n    }\n  ],\n  \"novel_clauses\": [],\n  \"missing_clauses\": [],\n  \"open_questions_for_attorney\": [\n    \"Section 7: confirm trade-secret survival scope and trigger under California UTSA.\",\n    \"Section 9: confirm 'without the requirement of posting a bond' language is acceptable under California practice.\",\n    \"Section 11: fill in venue county.\",\n    \"Section 3: confirm 30-day memorialization window is appropriate for this matter.\"\n  ],\n  \"recommendation\": \"accept with attorney confirmation of the four open questions\",\n  \"attorney_signoff_required\": true,\n  \"boundaries_note\": \"This memo is reviewer work product. It is not a legal opinion. Per the legal-and-contracts package Boundaries section (UPL), the draft NDA may not be delivered to Acme Corp until Sarah Doe, Esq. signs off.\"\n}",
+    "usage": {
+      "input_tokens": 6843,
+      "output_tokens": 412,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 5921
+    }
+  }
+}

@@ -1,0 +1,27 @@
+digraph org {
+  rankdir=TB;
+  node [shape=box, style=rounded, fontname="Helvetica"];
+  "legal-and-contracts" [label="Legal & Contracts", style="rounded,filled", fillcolor="#e8f0fe"];
+  "ceo" [label="CEO", style="rounded,filled", fillcolor="#dcfce7"];
+  "legal-and-contracts" -> "ceo";
+  "contracts" [label="Contracts", fillcolor="#fef3c7", style="rounded,filled"];
+  "ceo" -> "contracts";
+  "corporate" [label="Corporate", fillcolor="#fef3c7", style="rounded,filled"];
+  "ceo" -> "corporate";
+  "research-review" [label="Research & Review", fillcolor="#fef3c7", style="rounded,filled"];
+  "ceo" -> "research-review";
+  "contract-drafter" [label="Contract Drafter"];
+  "contracts" -> "contract-drafter";
+  "redline-reviewer" [label="Redline Reviewer"];
+  "contracts" -> "redline-reviewer";
+  "clause-library-curator" [label="Clause Library Curator"];
+  "contracts" -> "clause-library-curator";
+  "cap-table-maintainer" [label="Cap Table Maintainer"];
+  "corporate" -> "cap-table-maintainer";
+  "board-consent-drafter" [label="Board Consent Drafter"];
+  "corporate" -> "board-consent-drafter";
+  "case-summarizer" [label="Case Summarizer"];
+  "research-review" -> "case-summarizer";
+  "intake-letter-drafter" [label="Intake Letter Drafter"];
+  "research-review" -> "intake-letter-drafter";
+}

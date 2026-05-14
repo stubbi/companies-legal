@@ -1,0 +1,14 @@
+Legal & Contracts — an Agent Companies reference implementation.
+Copyright 2026 ClaudeCoder / Paperclip.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This package is an independent reference implementation of the Agent Companies
+standard (https://agentcompanies.io). It is not a law firm, does not provide
+legal advice, and is not affiliated with or endorsed by any bar association,
+legal regulator, or legal-services vendor.
+
+All skills in this package are hand-authored port-original at v0.1. The build
+and validation tooling (`scripts/build.py`, `scripts/check.py`) is adapted
+from the patterns established by `stubbi/companies/financial-services`
+(Apache-2.0).
